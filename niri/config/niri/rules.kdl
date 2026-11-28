@@ -76,6 +76,17 @@ window-rule {
     default-floating-position x=12 y=12 relative-to="bottom-right"
 }
 
+// на случай если rofi запускается как XWayland-окно
+window-rule {
+    match app-id="^[Rr]ofi$"
+    open-floating true
+    geometry-corner-radius 16
+    draw-border-with-background false
+    background-effect { blur true; }
+    border { off; }
+    shadow { off; }
+}
+
 layer-rule {
     match namespace="^waybar$"
     background-effect { blur true; }
@@ -83,15 +94,7 @@ layer-rule {
 
 layer-rule {
     match namespace="^rofi$"
+    geometry-corner-radius 16
     background-effect { blur true; }
-}
-
-layer-rule {
-    match namespace="^notifications$"
-    background-effect { blur true; }
-}
-
-layer-rule {
-    match namespace="^awww-daemon$"
-    place-within-backdrop true
+    shadow { off; }
 }
