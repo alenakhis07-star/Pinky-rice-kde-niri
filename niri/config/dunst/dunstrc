@@ -33,12 +33,12 @@
 [urgency_low]
     background = "#1f1a22e6"
     foreground = "#cbb8c2"
-    timeout = 4
+    timeout = 2
 
 [urgency_normal]
     background = "#1f1a22e6"
     foreground = "#e6d3dc"
-    timeout = 6
+    timeout = 3
 
 [urgency_critical]
     background = "#3a1f2be6"
