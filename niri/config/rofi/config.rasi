@@ -7,5 +7,9 @@ configuration {
     display-run: " $ ";
     drun-display-format: "{name}";
     terminal: "kitty";
+    sort: true;
+    sorting-method: "fzf";
+    drun-use-desktop-cache: true;
+    drun-reload-desktop-cache: true;
 }
 @theme "pinky"
