@@ -16,8 +16,8 @@ sudo pacman -S --needed \
     git nodejs npm unzip ripgrep fd gcc clang cmake make tree-sitter-cli lazygit shellcheck python-pip
 
 if [ "$TARGET" = "all" ] || [ "$TARGET" = "kde" ]; then
-  echo "==> Пакеты: KDE Plasma, Oxygen, Aurorae и программы"
-  sudo pacman -S --needed plasma-meta oxygen oxygen-icons aurorae \
+  echo "==> Пакеты: KDE Plasma и программы"
+  sudo pacman -S --needed plasma-meta \
       dolphin kate gwenview okular ark kcalc partitionmanager filelight haruna skanpage konsole \
       ffmpegthumbs kdegraphics-thumbnailers kio-extras
 fi

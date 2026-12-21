@@ -1,22 +1,21 @@
 #!/usr/bin/env bash
 # Pinky rice — то, что применяется только внутри сеанса KDE Plasma:
-# тема Oxygen, рамки Se7enAero, звуки Windows 7, иконки, курсор, обои, панели, виджеты, сочетания клавиш.
+# тема, иконки, курсор, обои, панели, виджеты, сочетания клавиш.
 # Можно запускать повторно — это же «вернуть оформление, если слетело».
 set -euo pipefail
 R="$(cd "$(dirname "$0")/.." && pwd)"
 [ "${XDG_CURRENT_DESKTOP:-}" = "KDE" ] || { echo "Эту часть нужно запускать внутри сеанса KDE Plasma."; exit 1; }
 
-echo "==> Тема Oxygen, иконки, курсор, звуки, обои"
-# сбрасываем ключ ColorScheme, чтобы plasma-apply-colorscheme всегда пересобрал палитру и акцентный цвет
+echo "==> Тема, иконки, курсор, обои"
+# сбрасываем ключ ColorScheme, чтобы plasma-apply-colorscheme всегда пересобрал палитру
 kwriteconfig6 --file kdeglobals --group General --key ColorScheme --delete
-plasma-apply-colorscheme --accent-color '#86437d' OxygenDark || true
-kwriteconfig6 --file kdeglobals --group General --key accentColorFromWallpaper true
-kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Oxygen
-kwriteconfig6 --file kdeglobals --group Sounds --key Theme "Windows 7"
+plasma-apply-colorscheme StrawberryNight || true
+kwriteconfig6 --file kdeglobals --group General --key accentColorFromWallpaper false
+kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
 kwriteconfig6 --file plasmarc --group OSD --key kbdLayoutChangedEnabled false
-/usr/lib/plasma-changeicons oxygen || true
-plasma-apply-cursortheme --size 33 mizuki-psekai-cursor || true
-plasma-apply-desktoptheme oxygen || true
+/usr/lib/plasma-changeicons Papirus-Dark || true
+plasma-apply-cursortheme --size 32 mizuki-psekai-cursor || true
+plasma-apply-desktoptheme default || true
 plasma-apply-wallpaperimage ~/.local/share/wallpapers/kanonbg-night.png || true
 
 echo "==> 4 рабочих стола"
