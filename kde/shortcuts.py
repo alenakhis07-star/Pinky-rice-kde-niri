@@ -83,7 +83,7 @@ S = [
     ("systemsettings.desktop", "_launch", []),
     ("org.kde.spectacle.desktop", "_launch", []),  # Print -> область
     # --- как в niri ---
-    ("konsole.desktop", "_launch", ["Meta+Return"]),
+    ("org.kde.konsole.desktop", "_launch", ["Meta+Return"]),
     (kw, "Window Close", ["Meta+Q", "Alt+F4"]),
     ("ksmserver", "Log Out", ["Ctrl+Alt+Del"]),
     ("org.kde.dolphin.desktop", "_launch", ["Meta+E"]),
