@@ -3,7 +3,8 @@
 # Обычно вызывается из ../install.sh
 set -euo pipefail
 R="$(cd "$(dirname "$0")/.." && pwd)"
-BK=~/.cache/pinky-rice-backup-$(date +%F-%H%M); mkdir -p "$BK"
+BK=~/.cache/pinky-rice-backup-$(date +%F-%H%M)
+mkdir -p "$BK"
 echo "==> Резервная копия текущих настроек: $BK"
 for f in kdeglobals kwinrc kxkbrc kcminputrc kscreenlockerrc mimeapps.list niri waybar rofi dunst swaylock kitty fastfetch; do
   [ -e ~/.config/$f ] && cp -a ~/.config/$f "$BK/" || true
@@ -12,7 +13,7 @@ done
 echo "==> Шрифты Nunito и JetBrains Mono, курсор Мизуки, обои"
 mkdir -p ~/.local/share/fonts/pinky ~/.local/share/icons ~/.local/share/wallpapers ~/.local/share/color-schemes
 cp "$R"/fonts/*.ttf ~/.local/share/fonts/pinky/
-mkdir -p ~/.config/fontconfig && cp "$R/kde/fonts.conf" ~/.config/fontconfig/fonts.conf   # шрифты по умолчанию для всех программ
+mkdir -p ~/.config/fontconfig && cp "$R/kde/fonts.conf" ~/.config/fontconfig/fonts.conf # шрифты по умолчанию для всех программ
 fc-cache -f >/dev/null
 rm -rf ~/.local/share/icons/mizuki-psekai-cursor && cp -r "$R/icons/mizuki-psekai-cursor" ~/.local/share/icons/
 cp "$R"/wallpapers/* ~/.local/share/wallpapers/
@@ -37,16 +38,17 @@ for i,n in re.findall(r'<downloadname(\d+)>(.*?)</downloadname\d+>',s):
 fi
 
 echo "==> Настройки KDE (цвета, шрифты, курсор, окна, раскладка)"
-F="Nunito"; MONO="JetBrains Mono"
+F="Nunito"
+MONO="JetBrains Mono"
 w() { kwriteconfig6 "$@"; }
 w --file kdeglobals --group General --key ColorScheme StrawberryNight
 w --file kdeglobals --group Icons --key Theme Papirus-Dark
-w --file kdeglobals --group General --key font                 "$F,15,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-w --file kdeglobals --group General --key menuFont             "$F,15,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-w --file kdeglobals --group General --key toolBarFont          "$F,14,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+w --file kdeglobals --group General --key font "$F,15,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+w --file kdeglobals --group General --key menuFont "$F,15,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+w --file kdeglobals --group General --key toolBarFont "$F,14,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 w --file kdeglobals --group General --key smallestReadableFont "$F,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-w --file kdeglobals --group General --key fixed                "$MONO,14,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-w --file kdeglobals --group WM      --key activeFont           "$F,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
+w --file kdeglobals --group General --key fixed "$MONO,14,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+w --file kdeglobals --group WM --key activeFont "$F,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
 w --file kcminputrc --group Mouse --key cursorTheme mizuki-psekai-cursor
 w --file kcminputrc --group Mouse --key cursorSize 32
 w --file kwinrc --group org.kde.kdecoration2 --key library org.kde.breeze
@@ -57,7 +59,7 @@ w --file kwinrc --group Windows --key FocusPolicy FocusFollowsMouse
 w --file kwinrc --group Windows --key DelayFocusInterval 150
 w --file kwinrc --group Desktops --key Number 4
 w --file kwinrc --group Desktops --key Rows 1
-w --file kwinrc --group TabBox --key DesktopMode 0       # Alt+Tab по всем рабочим столам
+w --file kwinrc --group TabBox --key DesktopMode 0 # Alt+Tab по всем рабочим столам
 w --file kwinrc --group TabBox --key MultiScreenMode 0
 w --file kxkbrc --group Layout --key Use true
 w --file kxkbrc --group Layout --key LayoutList us,ru
@@ -71,7 +73,7 @@ echo "==> kitty и fastfetch"
 mkdir -p ~/.config/kitty ~/.config/fastfetch
 cp "$R/kde/kitty-pinky.conf" ~/.config/kitty/kitty-pinky.conf
 touch ~/.config/kitty/kitty.conf
-grep -q '^include kitty-pinky.conf' ~/.config/kitty/kitty.conf || printf '\ninclude kitty-pinky.conf\n' >> ~/.config/kitty/kitty.conf
+grep -q '^include kitty-pinky.conf' ~/.config/kitty/kitty.conf || printf '\ninclude kitty-pinky.conf\n' >>~/.config/kitty/kitty.conf
 cp "$R/kde/fastfetch.jsonc" ~/.config/fastfetch/config.jsonc
 
 echo "==> Neovim: LazyVim в розовом стиле (C/C++, Python, Bash и др.)"
@@ -93,13 +95,13 @@ done
 sed -i "s#@HOME@#$HOME#g" ~/.config/swaylock/config
 mkdir -p ~/.config/xdg-desktop-portal && cp "$R/niri/config/xdg-desktop-portal/niri-portals.conf" ~/.config/xdg-desktop-portal/
 mkdir -p ~/.local/bin && install -m755 "$R"/niri/bin/pinky-* ~/.local/bin/
-[ -f ~/.config/wallpaper ] || echo "$HOME/.local/share/wallpapers/kanonbg-night.png" > ~/.config/wallpaper
+[ -f ~/.config/wallpaper ] || echo "$HOME/.local/share/wallpapers/kanonbg-night.png" >~/.config/wallpaper
 mkdir -p ~/Изображения/"Снимки экрана"
 
 echo "==> Программы по умолчанию"
 mkdir -p ~/.local/share/applications ~/.local/share/dbus-1/services
 cp "$R/kde/nvim-kitty.desktop" ~/.local/share/applications/
-cat > ~/.local/share/applications/pinky-wallpaper.desktop <<EOF
+cat >~/.local/share/applications/pinky-wallpaper.desktop <<EOF
 [Desktop Entry]
 Type=Application
 Name=Сменить обои
@@ -109,22 +111,18 @@ NoDisplay=true
 EOF
 # текстовые файлы и конфиги — в nvim (в kitty)
 M=$(grep '^MimeType=' "$R/kde/nvim-kitty.desktop" | cut -d= -f2)
-IFS=';' read -ra T <<< "$M"; xdg-mime default nvim-kitty.desktop "${T[@]}"
+IFS=';' read -ra T <<<"$M"
+xdg-mime default nvim-kitty.desktop "${T[@]}"
 # папки: в KDE — Dolphin, в niri — Nautilus (и для «показать в папке»)
 xdg-mime default org.kde.dolphin.desktop inode/directory
-printf '[Default Applications]\ninode/directory=org.gnome.Nautilus.desktop\n' > ~/.config/niri-mimeapps.list
+printf '[Default Applications]\ninode/directory=org.gnome.Nautilus.desktop\n' >~/.config/niri-mimeapps.list
 printf '[D-BUS Service]\nName=org.freedesktop.FileManager1\nExec=%s/.local/bin/pinky-filemanager1\n' "$HOME" \
-  > ~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service
+  >~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface accent-color 'pink' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface font-name 'Nunito 15' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface document-font-name 'Nunito 15' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 14' 2>/dev/null || true
-
-# Happ: в niri стартует из startup.kdl (после бара, чтобы попасть в трей), обычный автозапуск — для KDE
-if [ -f ~/.config/autostart/Happ.desktop ] && ! grep -q '^NotShowIn=' ~/.config/autostart/Happ.desktop; then
-  echo 'NotShowIn=niri;' >> ~/.config/autostart/Happ.desktop
-fi
 
 update-desktop-database ~/.local/share/applications 2>/dev/null || true
 kbuildsycoca6 >/dev/null 2>&1 || true

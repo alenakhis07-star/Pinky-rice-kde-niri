@@ -9,10 +9,12 @@ cd "$(dirname "$0")"
 chmod +x scripts/*.sh niri/bin/*
 
 case "${1:-}" in
-  --plasma) exec bash scripts/plasma.sh ;;
-  --user)   bash scripts/user.sh ;;
-  --xbox-dns) exec bash scripts/xbox-dns.sh ;;
-  *)        bash scripts/system.sh; bash scripts/xbox-dns.sh; bash scripts/user.sh ;;
+--plasma) exec bash scripts/plasma.sh ;;
+--user) bash scripts/user.sh ;;
+*)
+  bash scripts/system.sh
+  bash scripts/user.sh
+  ;;
 esac
 
 if [ "${XDG_CURRENT_DESKTOP:-}" = "KDE" ]; then
