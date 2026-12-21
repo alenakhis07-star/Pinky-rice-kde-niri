@@ -23,10 +23,12 @@ cd Pinky-rice-kde-niri
 
 | Команда | Что делает |
 |---|---|
-| `./install.sh` | всё: пакеты, настройки, и если ты уже в KDE — сразу оформление |
-| `./install.sh --user` | только файлы и настройки, без пакетов и sudo |
+| `./install.sh` | всё (KDE + niri): пакеты, настройки, и если ты уже в KDE — сразу оформление |
+| `./install.sh --kde` | только KDE Plasma (пакеты, настройки и оформление) |
+| `./install.sh --niri` | только niri (пакеты и настройки) |
+| `./install.sh --user` | только файлы и настройки, без пакетов и sudo (можно сочетать с `--kde` или `--niri`) |
 | `./install.sh --plasma` | только оформление KDE (внутри сеанса Plasma) |
-| `./install.sh --xbox-dns` | только [Xbox DNS](https://xbox-dns.ru) с шифрованием DNS-over-TLS (выключить: `bash scripts/xbox-dns.sh --off`) |
+| `./install.sh --xbox-dns` | только [Xbox DNS](https://xbox-dns.ru) с шифрованием DNS-over-TLS (выключить: `./install.sh --xbox-dns --off`) |
 
 Перед изменениями текущие настройки копируются в `~/.cache/pinky-rice-backup-…`.
 
